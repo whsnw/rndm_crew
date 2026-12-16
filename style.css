@@ -927,4 +927,56 @@ a:hover {
         /* чтобы 7 пунктов меню не жались */
         gap: 12px;
     }
+}/* ================= ФИКС МОБИЛЬНОГО МЕНЮ ================= */
+@media (max-width: 768px) {
+    /* Убираем backdrop-filter на телефонах — из-за него Safari обрезает меню */
+    .header {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #090909;
+    }
+
+    .header-inner {
+        position: relative;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #090909;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 12px 24px;
+        gap: 4px;
+        z-index: 9999;
+        box-sizing: border-box;
+    }
+
+    .nav.open {
+        display: flex !important;
+    }
+
+    .nav a {
+        display: block;
+        width: 100%;
+        color: #E8E2D9 !important;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.4;
+        padding: 10px 0;
+        opacity: 1 !important;
+        visibility: visible !important;
+        text-align: left;
+        text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+        color: #B8A17A !important;
+    }
 }
