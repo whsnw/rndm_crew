@@ -49,6 +49,8 @@ a:hover {
     width: 100%;
     height: 4px;
     z-index: 1000;
+    pointer-events: none; /* чтобы полоска не мешала кликам */
+}
 }
 
 .progress-bar {
@@ -617,6 +619,7 @@ a:hover {
         flex-direction: column;
         padding: 20px 24px;
         gap: 16px;
+		z-index: 999;
     }
 
     .nav.open {
